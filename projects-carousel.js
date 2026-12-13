@@ -7,79 +7,83 @@
   const pagination = carousel.querySelector(".projects-pagination");
   const prev = carousel.querySelector(".projects-prev");
   const next = carousel.querySelector(".projects-next");
-  const originals = [...track.children];
-  const total = originals.length;
+  const cards = [...track.children];
+  const total = cards.length;
   if (!total) return;
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const firstClone = originals[0].cloneNode(true);
-  const lastClone = originals[total - 1].cloneNode(true);
-  firstClone.setAttribute("aria-hidden", "true");
-  lastClone.setAttribute("aria-hidden", "true");
-  track.insertBefore(lastClone, originals[0]);
-  track.appendChild(firstClone);
-
-  let index = 1;
-  let step = 0;
+  let index = 0;
   let maxOffset = 0;
   let moving = false;
+  let unlockTimer = null;
 
-  const dots = originals.map((_, i) => {
+  pagination.replaceChildren();
+
+  const dots = cards.map((_, i) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.setAttribute("aria-label", `Ir para o projeto ${i + 1}`);
-    dot.addEventListener("click", () => go(i + 1));
+    dot.addEventListener("click", () => go(i));
     pagination.appendChild(dot);
     return dot;
   });
 
-  function offsetFor(position) {
-    if (position === 0) return 0;
-    if (position === total + 1) return maxOffset;
-    if (position === total) return Math.max(0, maxOffset - step);
-    return Math.min(Math.max(0, step * position - step * 0.42), Math.max(0, maxOffset - step));
+  function getOffset(cardIndex) {
+    const card = cards[cardIndex];
+    const desired = card.offsetLeft - card.offsetWidth * 0.42;
+    return Math.max(0, Math.min(desired, maxOffset));
   }
 
   function render(animate = true) {
+    const offset = getOffset(index);
     track.style.transition = animate && !reduced ? "" : "none";
-    track.style.transform = `translate3d(-${offsetFor(index)}px, 0, 0)`;
-    const active = (index - 1 + total) % total;
-    dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+    track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+    dots.forEach((dot, i) => {
+      dot.setAttribute("aria-current", String(i === index));
+    });
   }
 
-  function measure() {
-    const card = track.children[1];
-    if (!card) return;
-    const styles = getComputedStyle(track);
-    const gap = parseFloat(styles.columnGap || styles.gap || 0);
-    step = card.getBoundingClientRect().width + gap;
-    maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    render(false);
+  function unlock() {
+    moving = false;
+    if (unlockTimer !== null) {
+      window.clearTimeout(unlockTimer);
+      unlockTimer = null;
+    }
   }
 
   function go(nextIndex) {
-    if (moving || !step) return;
-    index = nextIndex;
-    if (index < 0) index = 0;
-    if (index > total + 1) index = total + 1;
+    if (moving) return;
+    const nextPosition = (nextIndex + total) % total;
+    const oldOffset = getOffset(index);
+    const newOffset = getOffset(nextPosition);
+    index = nextPosition;
+
+    if (Math.abs(newOffset - oldOffset) < 1 || reduced) {
+      render(false);
+      unlock();
+      return;
+    }
+
     moving = true;
     render(true);
+    unlockTimer = window.setTimeout(unlock, 700);
   }
 
   prev.addEventListener("click", () => go(index - 1));
   next.addEventListener("click", () => go(index + 1));
 
   track.addEventListener("transitionend", event => {
-    if (event.propertyName !== "transform") return;
-    if (index === 0) {
-      index = total;
-      render(false);
-    } else if (index === total + 1) {
-      index = 1;
-      render(false);
+    if (event.target === track && event.propertyName === "transform") {
+      unlock();
     }
-    moving = false;
   });
+
+  function measure() {
+    const previousOffset = getOffset(index);
+    maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    render(false);
+    if (Math.abs(getOffset(index) - previousOffset) >= 1) unlock();
+  }
 
   window.addEventListener("resize", measure);
   window.addEventListener("load", measure, { once: true });
