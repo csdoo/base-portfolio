@@ -1,3 +1,4 @@
+# One-time import job; downloads public Wix originals into the repository.
 name: Import Wix portfolio media
 
 on:
