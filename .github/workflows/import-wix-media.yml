@@ -1,0 +1,75 @@
+name: Import Wix portfolio media
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-wix-media.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-media:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download public Wix media
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p imagem/wix-original/instituto-dom imagem/wix-original/videos-curtos imagem/wix-original/o-futuro-e-feminino
+
+          download() {
+            local url="$1"
+            local output="$2"
+            echo "Downloading $output"
+            curl --fail --location --retry 3 --retry-delay 2 --silent --show-error "$url" --output "$output"
+            test -s "$output"
+          }
+
+          base="https://static.wixstatic.com/media"
+          files=(
+            "instituto-dom|9d1621_ab4ea8e38acc45f6a2da92c82de4e2af~mv2.jpg"
+            "instituto-dom|9d1621_b4d916f1728f49d38fbb080406f9809e~mv2.jpg"
+            "instituto-dom|9d1621_cc9b689829f54b3dabe1696e4a3eafcf~mv2.jpg"
+            "instituto-dom|9d1621_31f6b9f27f2645c98c5160f09b4068d0~mv2.jpg"
+            "instituto-dom|9d1621_6163be9929b94a5da857943184d4b9fe~mv2.jpg"
+            "instituto-dom|9d1621_4085117c782f460690a11e58296ac2fc~mv2.jpg"
+            "instituto-dom|9d1621_c97804af3c544d00aafd2d85e7b006a0~mv2.jpg"
+            "instituto-dom|9d1621_f5e3012d00fb49569540fb1d4d515399~mv2.jpg"
+            "instituto-dom|9d1621_1c6cc20d5b694f748edb1d1df0f9d533~mv2.jpg"
+            "instituto-dom|9d1621_3bb1f74006ee4985ba3125f5ff488706~mv2.jpg"
+            "instituto-dom|9d1621_b48c283fdcca42b6a2d71f587a90747c~mv2.jpg"
+            "instituto-dom|9d1621_c2e3668600fa45b8988e4cf071d45cc2~mv2.jpg"
+            "instituto-dom|9d1621_7da9b6d5a66b447984b3eac2279df095~mv2.jpg"
+            "videos-curtos|9d1621_c2b3f92a5b944d179ecb8055c6183da5~mv2.png"
+            "o-futuro-e-feminino|9d1621_faad58eb057643a7b107734870b80879~mv2.png"
+            "o-futuro-e-feminino|9d1621_ea2747ebfcf948109fdbaec84cb31630~mv2.png"
+            "o-futuro-e-feminino|9d1621_84eca26ba2984a0ca1ca4b28afc59743~mv2.jpg"
+            "o-futuro-e-feminino|9d1621_6ad96ff7a63a43b0b1adb4efd618bd82~mv2.jpg"
+            "o-futuro-e-feminino|9d1621_54cc876cb0e24b2a806c73726739193f~mv2.jpg"
+            "o-futuro-e-feminino|9d1621_dc96993180a24301b187dab7d53f8840~mv2.jpg"
+            "o-futuro-e-feminino|9d1621_97f678ba0f4b47dabe283d7c22adc14c~mv2.jpg"
+          )
+
+          for item in "${files[@]}"; do
+            folder="${item%%|*}"
+            filename="${item#*|}"
+            download "$base/$filename" "imagem/wix-original/$folder/$filename"
+          done
+
+      - name: Commit downloaded media
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add imagem/wix-original
+          if git diff --cached --quiet; then
+            echo "No new media files to commit."
+            exit 0
+          fi
+          git commit -m "Import public media assets from Wix portfolio"
+          git push
