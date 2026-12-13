@@ -24,7 +24,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p imagem/wix-original/instituto-dom imagem/wix-original/videos-curtos imagem/wix-original/o-futuro-e-feminino
+          mkdir -p imagem/wix-original/instituto-dom imagem/wix-original/videos-curtos imagem/wix-original/o-futuro-e-feminino imagem/wix-original/smiles imagem/wix-original/jornada-do-atleta imagem/wix-original/localiza imagem/wix-original/capas-de-livros imagem/wix-original/galeria-wix
 
           download() {
             local url="$1"
@@ -57,6 +57,25 @@ jobs:
             "o-futuro-e-feminino|9d1621_54cc876cb0e24b2a806c73726739193f~mv2.jpg"
             "o-futuro-e-feminino|9d1621_dc96993180a24301b187dab7d53f8840~mv2.jpg"
             "o-futuro-e-feminino|9d1621_97f678ba0f4b47dabe283d7c22adc14c~mv2.jpg"
+            "smiles|9d1621_c55af72b953d4fc1bea26c3dc9ba083f~mv2.png"
+            "smiles|9d1621_14c8d1cf1886441daa5dee98730e3d76~mv2.png"
+            "jornada-do-atleta|9d1621_980cd2856ee14cdf8622c5a4c61d1ee3~mv2.png"
+            "jornada-do-atleta|9d1621_49450bc15437400998fb6d093be67f64~mv2.png"
+            "localiza|9d1621_5b0acd888fc04cc3b291ced07ef532fe~mv2.jpg"
+            "localiza|9d1621_068a491e4fcf4fa68cc0b95559f5137b~mv2.jpg"
+            "capas-de-livros|9d1621_e0281bad985c4d7d9faf0aa7f706a561~mv2.jpg"
+            "capas-de-livros|9d1621_03889c7c054d445fbb6c5c460e72d6d0~mv2.jpg"
+            "galeria-wix|9d1621_161624228e904b1d9e9521aa72f8ddae~mv2.jpg"
+            "galeria-wix|9d1621_4abd19f9bd92455094f0ae6aebd0317b~mv2.jpg"
+            "galeria-wix|9d1621_22c8c43f7bc2420eb3dfc7767cbd4537~mv2.jpg"
+            "galeria-wix|9d1621_0467b4b20c064eae976249c146d8041c~mv2.jpg"
+            "galeria-wix|9d1621_2f2659af1e0f4c32b264d9b0c954bf03~mv2.jpg"
+            "galeria-wix|9d1621_225aef4976494d3e8972d2dec5da53129~mv2.jpg"
+            "galeria-wix|9d1621_8a017bf051454083b5b61a383bd47211~mv2.jpg"
+            "galeria-wix|9d1621_344f2cfeed8e43a5bc5d9573dd1f1a87~mv2.jpg"
+            "galeria-wix|9d1621_c1d093bc1bc343d7bb417ee35343bd8c~mv2.jpg"
+            "galeria-wix|9d1621_76c3445962294aec8d7aac92d4223dd3~mv2.png"
+            "galeria-wix|9d1621_7d665f0d140d4e9db18d40fa4f136e86~mv2.png"
           )
 
           for item in "${files[@]}"; do
