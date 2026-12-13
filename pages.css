@@ -46,3 +46,10 @@ body { background:var(--portfolio-paper); color:#171717; }
  .project-detail { grid-template-columns:1fr; }
 }
 @media(max-width:480px) { .story-card { grid-column:span 12; } .page-title { font-size:clamp(3rem,17vw,5rem); } }
+
+.project-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vw,32px); margin-top:clamp(28px,5vw,60px); align-items:start; }
+.project-gallery img { display:block; width:100%; height:auto; }
+.project-video-placeholder,.story-card__video { display:flex; align-items:center; justify-content:center; min-height:260px; background:var(--portfolio-blue); color:var(--portfolio-yellow); font-size:clamp(2rem,6vw,5rem); font-weight:900; line-height:.9; letter-spacing:-.06em; padding:24px; }
+.story-card--text { min-height:100%; }
+.story-card--text .story-card__video { flex:1; }
+@media(max-width:600px) { .project-gallery { grid-template-columns:1fr; } }
