@@ -30,7 +30,11 @@ jobs:
             local url="$1"
             local output="$2"
             echo "Downloading $output"
-            curl --fail --location --retry 3 --retry-delay 2 --silent --show-error "$url" --output "$output"
+            if ! curl --fail --location --retry 3 --retry-delay 2 --silent --show-error "$url" --output "$output"; then
+              echo "SKIPPED (not publicly downloadable): $output"
+              rm -f "$output"
+              return 0
+            fi
             test -s "$output"
           }
 
