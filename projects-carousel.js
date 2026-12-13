@@ -8,7 +8,7 @@
  first.setAttribute("aria-hidden","true"); last.setAttribute("aria-hidden","true");
  track.insertBefore(last,originals[0]); track.appendChild(first);
  let index=1,step=0,peek=0,moving=false;
- const dots=originals.map((_,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label",`Ir para o projeto ${i+1}`);d.addEventListener("click",()=>go(i+1));pagination.appendChild(d);return d;});
+ const dots=originals.map((_,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label",`Ir para a imagem ${i+1}`);d.addEventListener("click",()=>go(i+1));pagination.appendChild(d);return d;});
  function render(animate=true){track.style.transition=animate&&!reduced?"":"none";track.style.transform=`translate3d(${-(step*index-peek)}px,0,0)`;const active=(index-1+total)%total;dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===active)));}
  function measure(){const card=track.children[1];if(!card)return;const st=getComputedStyle(track);step=card.getBoundingClientRect().width+parseFloat(st.columnGap||st.gap||0);peek=card.getBoundingClientRect().width*.42;render(false);}
  function go(n){if(moving||!step)return;index=n;moving=true;render(true);}
