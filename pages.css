@@ -58,3 +58,16 @@ body { background:var(--portfolio-paper); color:#171717; }
 .project-gallery--retouch figure { margin:0; overflow:hidden; background:#d5d5d1; }
 .project-gallery--retouch img { width:100%; height:auto; display:block; }
 @media(max-width:600px) { .project-gallery--retouch { grid-template-columns:1fr; } }
+
+
+/* CAPAS DE PROJETOS IMPORTADAS DO WIX */
+.covers-section{margin-top:110px;padding-top:56px;border-top:2px solid var(--portfolio-blue)}
+.covers-heading{margin-bottom:32px}
+.covers-heading h2{color:var(--portfolio-blue);font-size:clamp(2.8rem,8vw,6.5rem);line-height:.9;letter-spacing:-.07em;margin:12px 0 18px}
+.covers-heading>p:last-child{font-size:1.1rem;line-height:1.5;max-width:620px}
+.covers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cover-card{margin:0;min-width:0;background:#fff}
+.cover-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d5d5d1}
+.cover-card figcaption{padding:10px 12px;color:var(--portfolio-blue);font-size:.78rem;font-weight:800;letter-spacing:.08em}
+@media(max-width:760px){.covers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:420px){.covers-grid{grid-template-columns:1fr}}
